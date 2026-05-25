@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Guide — How to Create & Assign a Task</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-50: #EFF6FF;
+    --blue-100: #DBEAFE;
+    --blue-500: #3B82F6;
+    --blue-600: #2563EB;
+    --blue-700: #1D4ED8;
+    --blue-900: #1E3A5F;
+    --green-50: #F0FDF4;
+    --green-100: #DCFCE7;
+    --green-500: #22C55E;
+    --green-600: #16A34A;
+    --green-700: #15803D;
+    --amber-50: #FFFBEB;
+    --amber-100: #FEF3C7;
+    --amber-500: #F59E0B;
+    --amber-600: #D97706;
+    --amber-700: #B45309;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+    --red-50: #FFF1F2;
+    --red-100: #FFE4E6;
+    --red-600: #DC2626;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F4F6F9;
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* TOP NAV */
+  .topnav {
+    background: #fff;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topnav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+  .topnav-brand .dot {
+    width: 28px; height: 28px;
+    background: var(--blue-600);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .topnav-brand .dot svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .topnav-badge {
+    font-size: 12px;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  /* SIDEBAR NAV */
+  .sidenav {
+    width: 220px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 72px;
+  }
+  .sidenav-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+    padding-left: 4px;
+  }
+  .sidenav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    color: var(--gray-600);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+    margin-bottom: 2px;
+  }
+  .sidenav-item:hover { background: var(--gray-100); color: var(--gray-900); }
+  .sidenav-item.active { background: var(--blue-50); color: var(--blue-700); font-weight: 500; }
+  .sidenav-item .phase-badge {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .badge-blue { background: var(--blue-100); color: var(--blue-700); }
+  .badge-green { background: var(--green-100); color: var(--green-700); }
+  .badge-amber { background: var(--amber-100); color: var(--amber-700); }
+  .sidenav-divider { height: 1px; background: var(--gray-200); margin: 12px 0; }
+
+  /* MAIN CONTENT */
+  .main { flex: 1; min-width: 0; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-900) 0%, #2563EB 100%);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .hero p {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  .hero-flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-flow-step {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-flow-step svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-flow-arrow { color: rgba(255,255,255,0.4); font-size: 16px; }
+
+  /* PHASE SECTION */
+  .phase { margin-bottom: 2.5rem; }
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 1.25rem;
+  }
+  .phase-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .phase-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-blue { background: var(--blue-100); color: var(--blue-700); }
+  .icon-green { background: var(--green-100); color: var(--green-700); }
+  .icon-amber { background: var(--amber-100); color: var(--amber-700); }
+  .phase-meta { flex: 1; }
+  .phase-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .tag-blue { color: var(--blue-600); }
+  .tag-green { color: var(--green-600); }
+  .tag-amber { color: var(--amber-600); }
+  .phase-title { font-size: 19px; font-weight: 600; color: var(--gray-900); margin-bottom: 3px; }
+  .phase-sub { font-size: 13.5px; color: var(--gray-500); }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .step:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .num-blue { background: var(--blue-600); color: #fff; }
+  .num-green { background: var(--green-600); color: #fff; }
+  .num-amber { background: var(--amber-600); color: #fff; }
+  .step-body { flex: 1; }
+  .step-title { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; }
+  .step-desc { font-size: 13.5px; color: var(--gray-600); line-height: 1.65; }
+  .step-desc b { color: var(--gray-800); font-weight: 500; }
+  .step-desc code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--gray-100);
+    color: var(--blue-700);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* SCREENSHOT PLACEHOLDER */
+  .screenshot-slot {
+    margin-top: 12px;
+    border: 1.5px dashed var(--gray-300);
+    border-radius: var(--radius-md);
+    background: var(--gray-50);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gray-400);
+  }
+  .screenshot-slot .ss-icon {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .screenshot-slot .ss-icon svg { width: 18px; height: 18px; stroke: var(--gray-400); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .screenshot-slot .ss-label { font-size: 12px; line-height: 1.5; }
+  .screenshot-slot .ss-label b { display: block; color: var(--gray-500); font-weight: 500; margin-bottom: 1px; }
+
+  /* CALLOUTS */
+  .note, .tip, .warning {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.55;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .note { background: var(--blue-50); color: var(--blue-700); border-left: 3px solid var(--blue-500); }
+  .tip { background: var(--green-50); color: var(--green-700); border-left: 3px solid var(--green-500); }
+  .warning { background: var(--amber-50); color: var(--amber-700); border-left: 3px solid var(--amber-500); }
+  .callout-icon { flex-shrink: 0; margin-top: 1px; }
+  .callout-icon svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* FIELD PILLS */
+  .fields-wrap { margin-top: 12px; }
+  .fields-label { font-size: 12px; color: var(--gray-500); font-weight: 500; margin-bottom: 8px; }
+  .fields-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .field-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    font-size: 12.5px;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+  .field-pill svg { width: 13px; height: 13px; stroke: var(--gray-400); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ASSIGN FIELDS LIST */
+  .assign-fields { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .assign-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--gray-700);
+  }
+  .assign-row svg { width: 15px; height: 15px; stroke: var(--gray-400); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .assign-row b { font-weight: 500; color: var(--gray-800); }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2rem 0 1.5rem;
+  }
+  .section-divider hr { flex: 1; border: none; border-top: 1px solid var(--gray-200); }
+  .section-divider span { font-size: 12px; color: var(--gray-400); font-weight: 500; white-space: nowrap; }
+
+  /* SUMMARY BOX */
+  .summary {
+    background: var(--gray-900);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+    margin-top: 2rem;
+    color: #fff;
+  }
+  .summary h3 { font-size: 15px; font-weight: 600; margin-bottom: 1rem; color: rgba(255,255,255,0.9); }
+  .summary-steps { display: flex; flex-direction: column; gap: 10px; }
+  .summary-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.75);
+  }
+  .summary-row .check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .summary-row .check svg { width: 12px; height: 12px; stroke: #4ADE80; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .layout { flex-direction: column; padding: 1rem; }
+    .sidenav { display: none; }
+    .hero { padding: 1.5rem; }
+    .hero h1 { font-size: 20px; }
+  }
+
+  /* PRINT */
+  @media print {
+    .topnav, .sidenav { display: none; }
+    .layout { padding: 0; }
+    .step { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG icons as symbols -->
+<svg style="display:none">
+  <symbol id="icon-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="icon-forms" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></symbol>
+  <symbol id="icon-template" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></symbol>
+  <symbol id="icon-assign" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+  <symbol id="icon-text" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+  <symbol id="icon-dropdown" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="icon-upload" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></symbol>
+  <symbol id="icon-checkbox" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></symbol>
+  <symbol id="icon-number" viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="icon-org" viewBox="0 0 24 24"><rect x="2" y="7" width="6" height="14"/><rect x="9" y="11" width="6" height="10"/><rect x="16" y="3" width="6" height="18"/></symbol>
+  <symbol id="icon-priority" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="icon-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+  <symbol id="icon-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+</svg>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="dot">
+      <svg viewBox="0 0 24 24"><use href="#icon-clipboard"/></svg>
+    </div>
+    Task System — User Guide
+  </div>
+  <div class="topnav-badge">Super-Admin</div>
+</nav>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidenav">
+    <div class="sidenav-title">Contents</div>
+    <a href="#overview" class="sidenav-item active">
+      <span class="phase-badge badge-blue">→</span> Overview
+    </a>
+    <div class="sidenav-divider"></div>
+    <a href="#phase1" class="sidenav-item">
+      <span class="phase-badge badge-blue">1</span> Form Builder
+    </a>
+    <a href="#phase2" class="sidenav-item">
+      <span class="phase-badge badge-green">2</span> Task Template
+    </a>
+    <a href="#phase3" class="sidenav-item">
+      <span class="phase-badge badge-amber">3</span> Task Management
+    </a>
+    <div class="sidenav-divider"></div>
+    <a href="#summary" class="sidenav-item">
+      <span class="phase-badge" style="background:var(--gray-100);color:var(--gray-500)">✓</span> Quick Summary
+    </a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero" id="overview">
+      <div class="hero-label">Super-Admin Guide</div>
+      <h1>How to Create &amp; Assign a Task</h1>
+      <p>This system is ISO-based — tasks are not ad-hoc. You must define the form first, create a template, then assign it to an individual. Follow the 3 phases below in order.</p>
+      <div class="hero-flow">
+        <div class="hero-flow-step">
+          <svg viewBox="0 0 24 24"><use href="#icon-forms"/></svg>
+          Phase 1: Form Builder
+        </div>
+        <span class="hero-flow-arrow">→</span>
+        <div class="hero-flow-step">
+          <svg viewBox="0 0 24 24"><use href="#icon-template"/></svg>
+          Phase 2: Task Template
+        </div>
+        <span class="hero-flow-arrow">→</span>
+        <div class="hero-flow-step">
+          <svg viewBox="0 0 24 24"><use href="#icon-assign"/></svg>
+          Phase 3: Task Management
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== PHASE 1 ======================== -->
+    <div class="phase" id="phase1">
+      <div class="phase-header">
+        <div class="phase-icon icon-blue">
+          <svg viewBox="0 0 24 24"><use href="#icon-forms"/></svg>
+        </div>
+        <div class="phase-meta">
+          <div class="phase-tag tag-blue">Phase 1</div>
+          <div class="phase-title">Form Builder</div>
+          <div class="phase-sub">Define the data fields that assignees will fill in when completing a task.</div>
+        </div>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num num-blue">1</div>
+          <div class="step-body">
+            <div class="step-title">Navigate to Form Builder</div>
+            <div class="step-desc">In the left sidebar, click <b>Form Builder</b>. This module is where you define what information gets collected when a task is carried out.</div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>Sidebar with "Form Builder" menu item highlighted</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-blue">2</div>
+          <div class="step-body">
+            <div class="step-title">Create a new form</div>
+            <div class="step-desc">Click the <b>+ Create Form</b> button (usually top-right). Enter a clear name for the form — for example: <code>Monthly Safety Inspection</code>. This name will appear when linking the form to a task template.</div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>"+ Create Form" button and name input field</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-blue">3</div>
+          <div class="step-body">
+            <div class="step-title">Add fields to the form</div>
+            <div class="step-desc">Use <b>+ Add Field</b> to insert each piece of data you need. Choose the appropriate field type:</div>
+            <div class="fields-wrap">
+              <div class="fields-label">Available field types</div>
+              <div class="fields-grid">
+                <div class="field-pill"><svg viewBox="0 0 24 24"><use href="#icon-text"/></svg> Text / Text area</div>
+                <div class="field-pill"><svg viewBox="0 0 24 24"><use href="#icon-dropdown"/></svg> Dropdown / Select</div>
+                <div class="field-pill"><svg viewBox="0 0 24 24"><use href="#icon-calendar"/></svg> Date / Time</div>
+                <div class="field-pill"><svg viewBox="0 0 24 24"><use href="#icon-upload"/></svg> File upload</div>
+                <div class="field-pill"><svg viewBox="0 0 24 24"><use href="#icon-checkbox"/></svg> Checkbox / Radio</div>
+                <div class="field-pill"><svg viewBox="0 0 24 24"><use href="#icon-number"/></svg> Number</div>
+                <div class="field-pill"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg> Image</div>
+              </div>
+            </div>
+            <div class="screenshot-slot" style="margin-top:12px">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>Field type selector and form canvas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-blue">4</div>
+          <div class="step-body">
+            <div class="step-title">Save the form</div>
+            <div class="step-desc">Once all fields are configured, click <b>Save</b>. The form is now ready to be attached to a task template.</div>
+            <div class="note">
+              <span class="callout-icon"><svg viewBox="0 0 24 24"><use href="#icon-info"/></svg></span>
+              <span>The same form can be reused across multiple task templates. You don't need to recreate it each time.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section-divider"><hr><span>Continue to Phase 2</span><hr></div>
+
+    <!-- ======================== PHASE 2 ======================== -->
+    <div class="phase" id="phase2">
+      <div class="phase-header">
+        <div class="phase-icon icon-green">
+          <svg viewBox="0 0 24 24"><use href="#icon-template"/></svg>
+        </div>
+        <div class="phase-meta">
+          <div class="phase-tag tag-green">Phase 2</div>
+          <div class="phase-title">Task Template</div>
+          <div class="phase-sub">Define the task standard — what it is, who it's for, and which form it uses.</div>
+        </div>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num num-green">1</div>
+          <div class="step-body">
+            <div class="step-title">Navigate to Task Template</div>
+            <div class="step-desc">In the sidebar, click <b>Task Template</b>.</div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>"Task Template" menu item in sidebar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-green">2</div>
+          <div class="step-body">
+            <div class="step-title">Create a new template</div>
+            <div class="step-desc">Click <b>+ Create Template</b>. Fill in the following details:
+              <br><br>
+              • <b>Template name</b> — e.g. <code>Monthly Fire Extinguisher Check</code><br>
+              • <b>Description</b> — what this task involves and its purpose<br>
+              • <b>Organization / Department</b> — which unit this template applies to
+            </div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>New template creation form with fields</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-green">3</div>
+          <div class="step-body">
+            <div class="step-title">Attach the form from Phase 1</div>
+            <div class="step-desc">Inside the template, locate the <b>Form</b> field and select the form you built in Phase 1 from the dropdown list.</div>
+            <div class="warning">
+              <span class="callout-icon"><svg viewBox="0 0 24 24"><use href="#icon-alert"/></svg></span>
+              <span>If your form doesn't appear in the dropdown, go back to Form Builder and make sure it was properly saved before continuing.</span>
+            </div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>Form dropdown inside task template</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-green">4</div>
+          <div class="step-body">
+            <div class="step-title">Save the template</div>
+            <div class="step-desc">Click <b>Save</b>. The task template is now available to use in Phase 3 when assigning tasks.</div>
+            <div class="tip">
+              <span class="callout-icon"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></span>
+              <span>Templates can be reused to assign the same type of task to different people or departments — you only need to build it once.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section-divider"><hr><span>Continue to Phase 3</span><hr></div>
+
+    <!-- ======================== PHASE 3 ======================== -->
+    <div class="phase" id="phase3">
+      <div class="phase-header">
+        <div class="phase-icon icon-amber">
+          <svg viewBox="0 0 24 24"><use href="#icon-assign"/></svg>
+        </div>
+        <div class="phase-meta">
+          <div class="phase-tag tag-amber">Phase 3</div>
+          <div class="phase-title">Task Management</div>
+          <div class="phase-sub">Select a template and assign it to a specific person with a deadline and priority.</div>
+        </div>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num num-amber">1</div>
+          <div class="step-body">
+            <div class="step-title">Navigate to Task Management</div>
+            <div class="step-desc">In the sidebar, click <b>Task Management</b>. This is where all active, pending, and completed tasks are tracked.</div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>"Task Management" in sidebar and task list view</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-amber">2</div>
+          <div class="step-body">
+            <div class="step-title">Start a new task assignment</div>
+            <div class="step-desc">Click <b>+ Assign Task</b> (or similar button, usually top-right of the page).</div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>"+ Assign Task" button location</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-amber">3</div>
+          <div class="step-body">
+            <div class="step-title">Fill in the assignment details</div>
+            <div class="step-desc">Complete all required fields in the assignment form:</div>
+            <div class="assign-fields">
+              <div class="assign-row">
+                <svg viewBox="0 0 24 24"><use href="#icon-tag"/></svg>
+                <span><b>Task Template</b> — select the template you created in Phase 2</span>
+              </div>
+              <div class="assign-row">
+                <svg viewBox="0 0 24 24"><use href="#icon-user"/></svg>
+                <span><b>Assignee</b> — pick the user who will complete this task</span>
+              </div>
+              <div class="assign-row">
+                <svg viewBox="0 0 24 24"><use href="#icon-org"/></svg>
+                <span><b>Organization / Department</b> — confirm the relevant unit</span>
+              </div>
+              <div class="assign-row">
+                <svg viewBox="0 0 24 24"><use href="#icon-priority"/></svg>
+                <span><b>Priority level</b> — set urgency (e.g. High / Medium / Low)</span>
+              </div>
+              <div class="assign-row">
+                <svg viewBox="0 0 24 24"><use href="#icon-calendar"/></svg>
+                <span><b>Due date</b> — set the deadline for task completion</span>
+              </div>
+            </div>
+            <div class="note" style="margin-top:12px">
+              <span class="callout-icon"><svg viewBox="0 0 24 24"><use href="#icon-info"/></svg></span>
+              <span>The assignee will be notified and will see the task — along with the form you built in Phase 1 — in their own dashboard.</span>
+            </div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>Task assignment form with all fields visible</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num num-amber">4</div>
+          <div class="step-body">
+            <div class="step-title">Submit the assignment</div>
+            <div class="step-desc">Review the details, then click <b>Submit</b> (or <b>Assign</b>). The task is now live and assigned to the selected user.</div>
+            <div class="tip">
+              <span class="callout-icon"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></span>
+              <span>Track the status of all tasks from the Task Management list view. Look for status labels like <b>Pending</b>, <b>In Progress</b>, and <b>Completed</b>.</span>
+            </div>
+            <div class="screenshot-slot">
+              <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#icon-image"/></svg></div>
+              <div class="ss-label"><b>Screenshot placeholder</b>Task list showing different task statuses</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary" id="summary">
+      <h3>Quick Summary — the full flow at a glance</h3>
+      <div class="summary-steps">
+        <div class="summary-row">
+          <div class="check"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></div>
+          <span><b style="color:#fff">Form Builder:</b> Create a form with all the fields the assignee needs to fill in</span>
+        </div>
+        <div class="summary-row">
+          <div class="check"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></div>
+          <span><b style="color:#fff">Task Template:</b> Create a template, name the task, and attach the form</span>
+        </div>
+        <div class="summary-row">
+          <div class="check"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></div>
+          <span><b style="color:#fff">Task Management:</b> Pick the template, choose the assignee, set priority &amp; due date, submit</span>
+        </div>
+        <div class="summary-row" style="margin-top:6px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.1)">
+          <div class="check" style="background:rgba(74,222,128,0.15)"><svg viewBox="0 0 24 24"><use href="#icon-arrow"/></svg></div>
+          <span style="color:rgba(255,255,255,0.5); font-size:12.5px">The assignee receives a notification and completes the form in their dashboard. You can monitor progress from Task Management.</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.sidenav-item');
+  const sections = ['overview','phase1','phase2','phase3','summary'];
+  window.addEventListener('scroll', () => {
+    let current = 'overview';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
